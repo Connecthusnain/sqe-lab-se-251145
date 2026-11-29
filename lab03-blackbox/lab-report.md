@@ -5,27 +5,41 @@ SE-251145
 
 ## Objective
 
-Design black-box tests for the inclusive marks range of 0 to 100.
+Check that the marks-entry program accepts values from 0 through 100, inclusive.
 
-## Procedure and Test Cases
+## Procedure
 
-Split the input range into three equivalence partitions. Select one value from each, then test the lower and upper boundaries and their immediate neighbors.
+Compile the original [MarksEntryChecker.java](MarksEntryChecker.java) and run it once per input. Compare the output with the expected result. The [classroom workbook](lab03-task-marks.xlsx) and Java source are unchanged from the [original submission](https://github.com/Connecthusnain/sqe-lab/commit/b5527bc379deee4e28b6a1aa2d05ace2e99362ee).
 
-| Technique | Inputs and expected behavior |
-| --- | --- |
-| Equivalence partitioning | −10 rejected, 50 accepted, 110 rejected |
-| Boundary value analysis | −1 rejected, 0 accepted, 1 accepted, 99 accepted, 100 accepted, 101 rejected |
+## Equivalence Partitioning
 
-The [workbook](lab03-task-marks.xlsx) lists all nine cases and their expected behavior.
+| Case | Partition | Input | Expected | Actual | Status |
+| --- | --- | ---: | --- | --- | --- |
+| TC-01 | Below 0 | -4 | Invalid marks | Invalid marks | Pass |
+| TC-02 | 0 to 100 | 55 | Valid marks | Valid marks | Pass |
+| TC-03 | Above 100 | 105 | Invalid marks | Invalid marks | Pass |
 
-## Results and Observations
+## Boundary Value Analysis
 
-All nine cases are marked Not Run. The manual requires the instructor-provided MarksEntryChecker.java, which was unavailable in the project, attachments, Desktop, and Downloads. Actual results and defect findings are pending execution.
+The classroom workbook covers the three equivalence partitions for the shortened class task. The six supplementary boundary checks are recorded here.
 
-## Screenshots
+| Case | Input | Expected | Actual | Status |
+| --- | ---: | --- | --- | --- |
+| BVA-01 | -1 | Invalid marks | Invalid marks | Pass |
+| BVA-02 | 0 | Valid marks | Valid marks | Pass |
+| BVA-03 | 1 | Valid marks | Valid marks | Pass |
+| BVA-04 | 99 | Valid marks | Valid marks | Pass |
+| BVA-05 | 100 | Valid marks | Valid marks | Pass |
+| BVA-06 | 101 | Invalid marks | Invalid marks | Pass |
 
-The workbook provides the designed cases. Program execution evidence is pending receipt of the instructor's source file.
+## Observations
+
+The rerun matched all three recorded classroom results. Both limits were accepted, and the nearest values outside the range were rejected. No defects were observed in the nine cases.
+
+## Evidence
+
+The [terminal log](screenshots/java-execution.txt) records compilation and all nine runs.
 
 ## Conclusion
 
-The cases cover all three partitions and all six required boundary values.
+The original classroom assignment was verified, and all supplementary boundary checks passed.

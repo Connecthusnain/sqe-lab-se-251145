@@ -1,0 +1,19 @@
+$ javac -d /tmp/sqe-import03-classes MarksEntryChecker.java
+$ echo -4 | java -cp /tmp/sqe-import03-classes MarksEntryChecker
+Enter student marks: Invalid marks
+$ echo 55 | java -cp /tmp/sqe-import03-classes MarksEntryChecker
+Enter student marks: Valid marks
+$ echo 105 | java -cp /tmp/sqe-import03-classes MarksEntryChecker
+Enter student marks: Invalid marks
+$ echo -1 | java -cp /tmp/sqe-import03-classes MarksEntryChecker
+Enter student marks: Invalid marks
+$ echo 0 | java -cp /tmp/sqe-import03-classes MarksEntryChecker
+Enter student marks: Valid marks
+$ echo 1 | java -cp /tmp/sqe-import03-classes MarksEntryChecker
+Enter student marks: Valid marks
+$ echo 99 | java -cp /tmp/sqe-import03-classes MarksEntryChecker
+Enter student marks: Valid marks
+$ echo 100 | java -cp /tmp/sqe-import03-classes MarksEntryChecker
+Enter student marks: Valid marks
+$ echo 101 | java -cp /tmp/sqe-import03-classes MarksEntryChecker
+Enter student marks: Invalid marks
