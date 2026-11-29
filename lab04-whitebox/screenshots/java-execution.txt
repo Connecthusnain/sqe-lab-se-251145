@@ -1,0 +1,8 @@
+$ java ResultChecker.java 90 74
+Not Eligible
+$ java ResultChecker.java 80 75
+Distinction
+$ java ResultChecker.java 50 75
+Pass
+$ java ResultChecker.java 49 75
+Fail
